@@ -1,0 +1,30 @@
+# --- Ambiente local (nunca vai para o Git) ---
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+*:Zone.Identifier
+.streamlit/secrets.toml
+dsa_mcp_server.log
+dsa_clientes.db
+
+# --- Repositorio publico: so os arquivos do app (lista branca) ---
+# Esta pasta tambem guarda o material de estudo do capitulo (LEIAME.txt e
+# requirements.txt originais), que fica FORA do repositorio. "/*" ignora tudo na
+# raiz e cada "!" devolve um arquivo para o Git. O banco SQLite tambem fica fora:
+# o servidor MCP cria a tabela vazia na primeira execucao.
+/*
+!/.gitignore
+!/.python-version
+!/.env.exemplo
+!/README.md
+!/pyproject.toml
+!/uv.lock
+!/dsa_app_streamlit.py
+!/dsa_app_langgraph.py
+!/dsa_app_pydantic_ai.py
+!/dsa_mcp_server_math.py
+!/dsa_mcp_server_database.py
+!/dsa_provedores.py
+!/dsa_lista_modelos.py

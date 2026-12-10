@@ -1,0 +1,51 @@
+[project]
+name = "dsa-cap21-mcp-agentes"
+version = "0.1.0"
+description = "Estudo de Caso 3 - Agentes de IA com MCP (Model Context Protocol), LangGraph e PydanticAI, com app Streamlit (ambiente moderno com uv)"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+
+# ATENCAO, ALUNO: aqui usamos ">=" (limite inferior) e nao "==" (versao travada).
+# O requirements.txt original congelou ~110 pacotes em maio/2025. Travar versao e
+# como tirar uma foto: envelhece. O ">=" diz "desta versao para cima", e o arquivo
+# uv.lock guarda a foto exata do que foi instalado hoje -- reprodutibilidade SEM
+# ficar preso a pacotes velhos.
+#
+# A lista e bem menor que o requirements.txt: la estava tudo o que o pip instalou
+# (boto3, cohere, mistralai, google-genai...). Aqui fica so o que o codigo usa de
+# verdade; o uv resolve as dependencias das dependencias.
+dependencies = [
+    # --- Interface web (NOVO: o app publicado) ---
+    "streamlit>=1.50",                  # O app de chat (st.chat_input, st.chat_message...)
+
+    # --- MCP: o "padrao de tomada" entre agente e ferramentas ---
+    "mcp>=1.20",                        # FastMCP: os dois servidores (math via stdio, clientes via HTTP)
+    "pydantic[email]>=2.11",            # Validacao dos dados do cliente (EmailStr precisa do email-validator)
+
+    # --- Motor 1: LangGraph ---
+    "langgraph>=1.0",                   # StateGraph + ToolNode: o "fluxograma" chat -> ferramenta -> chat
+    "langchain-core>=1.0",              # Mensagens, prompts e a interface .bind_tools()
+    "langchain-mcp-adapters>=0.2",      # Converte ferramentas/prompts MCP em objetos LangChain
+
+    # --- Motor 2: PydanticAI ---
+    "pydantic-ai-slim[groq,openai,anthropic,mcp]>=1.0",  # Agent + MCPServer*; "slim" = so os provedores listados
+
+    # --- LLMs (provedores) para o LangGraph. Todos falam a MESMA lingua: .bind_tools(...).invoke(...) ---
+    "langchain-groq>=1.0",              # Groq: openai/gpt-oss-20b, o mesmo modelo do Cap18 (padrao)
+    "langchain-openai>=1.0",            # OpenAI e tambem Grok/xAI, que usa a mesma API
+    "langchain-anthropic>=1.0",         # Anthropic (Claude)
+    "langchain-ollama>=1.0",            # Ollama: LLM local, sem chave e sem custo
+
+    # --- SDKs "crus" dos provedores: usados pelo dsa_lista_modelos.py ---
+    "groq>=0.30",
+    "openai>=1.100",
+    "anthropic>=0.70",
+
+    # --- Utilitarios ---
+    "python-dotenv>=1.1",               # Le o arquivo .env com as chaves
+]
+
+# "package = false": esta pasta e um PROJETO (scripts/app), nao uma BIBLIOTECA para
+# publicar no PyPI. Sem isso o uv tentaria "construir" o capitulo como pacote.
+[tool.uv]
+package = false
